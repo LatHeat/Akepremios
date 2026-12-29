@@ -1,0 +1,29 @@
+{
+  "name": "Akepremios",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --env-file=.env --watch src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.23.0",
+    "connect-mongo": "^6.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.13.7"
+  }
+}
