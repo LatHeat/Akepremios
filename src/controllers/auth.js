@@ -31,7 +31,25 @@ const callback = async (req, res)=> {
     
     const user = await getUser(code)
 
-    return res.status(200).send(`Hola ${user.display_name}`)
+    if(new Date(user.created_at) > new Date(process.env.ACCOUNT_CUTOFF)){
+        return res.status(403).send("Invalid user.")
+    }
+
+    const voterHash = crypto.createHmac('sha256', process.env.VOTER_HASH_SECRET).update(user.id).digest('hex')
+
+    req.session.voterHash = voterHash
+
+    res.redirect("/")
 }
 
-module.exports = {login, callback}
+const logout = (req, res) =>{
+    req.session.destroy((error)=>{
+        if(error){
+            return res.status(500).send("Logout error")
+        }
+        res.clearCookie('connect.sid')
+        return res.sendStatus(204)
+    })
+}
+
+module.exports = {login, callback, logout}
